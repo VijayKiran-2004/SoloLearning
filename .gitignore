@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+system-core/venv/
+.env
+*.db
+
+# Environment-specific
+.vscode/
+SoloLearning/
+
+# OS-specific
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlmodel
+alembic
+psycopg2-binary
+pydantic
+pydantic-settings
+requests
+langchain
+langchain-community
+chromadb
+pyjwt
+passlib[bcrypt]
+pytest
+httpx

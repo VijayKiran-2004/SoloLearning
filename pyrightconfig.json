@@ -1,0 +1,13 @@
+{
+    "venvPath": "system-core",
+    "venv": "venv",
+    "extraPaths": [
+        "system-core",
+        "system-core/app"
+    ],
+    "typeCheckingMode": "off",
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none",
+    "reportMissingTypeStubs": "none",
+    "reportGeneralTypeIssues": "none"
+}

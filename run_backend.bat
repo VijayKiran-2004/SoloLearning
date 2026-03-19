@@ -1,0 +1,6 @@
+@echo off
+echo [SYSTEM] Activating Virtual Environment...
+call .\system-core\venv\Scripts\activate.bat
+echo [SYSTEM] Starting System OS Backend...
+cd system-core
+uvicorn main:app --reload

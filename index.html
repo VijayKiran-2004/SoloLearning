@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System OS Platform</title>
+    <!-- Google Fonts for Monospace and modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS (CDN for standalone file) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { mono: ['"Space Mono"', 'monospace'] },
+                    colors: {
+                        system: { cyan: '#22d3ee', red: '#ef4444', panel: 'rgba(15, 23, 42, 0.8)' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            background-image: linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glow-cyan {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+        }
+
+        .system-panel {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.1), inset 0 0 30px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(34, 211, 238, 0.5);
+        }
+    </style>
+</head>
+
+<body class="font-mono min-h-screen flex items-center justify-center p-4">
+
+    <!-- Screen 1: Login / Registration -->
+    <div id="auth-screen" class="system-panel p-8 max-w-md w-full relative">
+        <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-system-cyan"></div>
+        <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-system-cyan"></div>
+        <div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-system-cyan"></div>
+        <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-system-cyan"></div>
+
+        <h2 class="text-3xl font-bold tracking-widest text-center mb-8 glow-cyan">[SYSTEM LOGIN]</h2>
+        <input type="text" id="username" placeholder="PLAYER NAME"
+            class="w-full bg-black border border-system-cyan text-system-cyan p-3 mb-4 focus:outline-none focus:shadow-[0_0_10px_rgba(34,211,238,0.5)] tracking-widest">
+        <input type="password" id="password" placeholder="PASSWORD"
+            class="w-full bg-black border border-system-cyan text-system-cyan p-3 mb-8 focus:outline-none focus:shadow-[0_0_10px_rgba(34,211,238,0.5)] tracking-widest">
+
+        <div class="flex gap-4">
+            <button onclick="login()"
+                class="w-1/2 py-3 border border-gray-600 text-gray-400 hover:text-white hover:border-white transition-all tracking-widest">LOGIN</button>
+            <button onclick="register()"
+                class="w-1/2 py-3 bg-system-cyan text-black font-bold hover:bg-cyan-300 transition-all tracking-widest">AWAKEN</button>
+        </div>
+        <div id="auth-error" class="text-system-red text-center mt-4 text-sm tracking-widest hidden"></div>
+    </div>
+
+    <!-- Screen 2: System Loading (Awakening) -->
+    <div id="loading-screen" class="hidden text-center">
+        <div class="text-system-red font-bold text-2xl tracking-[0.2em] animate-pulse mb-6">[ALARM: THE SYSTEM HAS
+            SELECTED A PLAYER.]</div>
+        <div class="text-system-cyan font-bold text-xl tracking-[0.2em] animate-bounce">INITIALIZING PLAYER STATUS...
+        </div>
+    </div>
+
+    <!-- Screen 3: Dashboard Status Window -->
+    <div id="dashboard-screen" class="hidden w-full max-w-6xl flex flex-col xl:flex-row gap-8 items-start">
+
+        <!-- Left: Status Window -->
+        <div class="system-panel p-6 w-full xl:w-1/2 relative min-h-[600px] flex flex-col">
+            <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-system-cyan"></div>
+            <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-system-cyan"></div>
+            <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-system-cyan"></div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-system-cyan"></div>
+
+            <div class="flex justify-center items-center mb-8 relative">
+                <h2 class="text-3xl font-bold tracking-[0.3em] glow-cyan z-10">STATUS</h2>
+                <span id="player-rank"
+                    class="absolute right-0 text-5xl font-black italic text-system-cyan/20 pointer-events-none">RANK
+                    F</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-4 gap-y-6 mb-8 uppercase tracking-widest text-[#a8b2d1]">
+                <div class="flex justify-between border-b border-system-cyan/30 pb-1">
+                    <span class="text-xs self-end">NAME:</span>
+                    <span id="player-name" class="font-bold text-white">Player_001</span>
+                </div>
+                <div class="flex justify-between border-b border-system-cyan/30 pb-1">
+                    <span class="text-xs self-end">LEVEL:</span>
+                    <span id="player-level" class="font-bold glow-cyan">1</span>
+                </div>
+                <div class="flex justify-between border-b border-system-cyan/30 pb-1">
+                    <span class="text-xs self-end">JOB:</span>
+                    <span id="player-job" class="font-bold text-white">NONE</span>
+                </div>
+                <div class="flex justify-between border-b border-system-cyan/30 pb-1">
+                    <span class="text-xs self-end">FATIGUE:</span>
+                    <span id="player-fatigue" class="font-bold text-white">0</span>
+                </div>
+                <div class="col-span-2 flex justify-between border-b border-system-cyan/30 pb-1">
+                    <span class="text-xs self-end">TITLE:</span>
+                    <span id="player-title" class="font-bold text-system-cyan italic">NONE</span>
+                </div>
+            </div>
+
+            <div class="mb-8 space-y-6">
+                <div>
+                    <div class="flex justify-between font-bold tracking-widest mb-2">
+                        <span id="player-hp-text">HP: 100</span>
+                    </div>
+                    <div class="w-full h-4 bg-black/50 border border-system-red/50 relative">
+                        <div id="player-hp-bar"
+                            class="absolute top-0 left-0 h-full bg-system-red shadow-[0_0_10px_rgba(239,68,68,0.8)]"
+                            style="width: 100%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between font-bold tracking-widest mb-2">
+                        <span id="player-mp-text">MP: 20</span>
+                    </div>
+                    <div class="w-full h-4 bg-black/50 border border-system-cyan/50 relative">
+                        <div id="player-mp-bar"
+                            class="absolute top-0 left-0 h-full bg-system-cyan shadow-[0_0_10px_rgba(34,211,238,0.8)]"
+                            style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="flex-grow flex flex-col justify-center space-y-4 px-4 tracking-widest uppercase mb-6">
+                <div class="flex justify-between border-b border-white/10 pb-1"><span>STRENGTH:</span> <span
+                        id="stat-str">10</span></div>
+                <div class="flex justify-between border-b border-white/10 pb-1"><span>VITALITY:</span> <span
+                        id="stat-vit">10</span></div>
+                <div class="flex justify-between border-b border-white/10 pb-1"><span>AGILITY:</span> <span
+                        id="stat-agi">10</span></div>
+                <div class="flex justify-between border-b border-white/10 pb-1"><span>INTELLIGENCE:</span> <span
+                        id="stat-int">10</span></div>
+                <div class="flex justify-between border-b border-white/10 pb-1"><span>SENSE:</span> <span
+                        id="stat-sen">10</span></div>
+            </div>
+
+            <button onclick="logout()"
+                class="mt-auto border border-system-cyan/50 text-system-cyan py-2 hover:bg-system-cyan/20 transition-all">LOGOUT</button>
+        </div>
+
+        <!-- Right: Quests and Oracle -->
+        <div class="w-full xl:w-1/2 flex flex-col gap-6">
+            <!-- Quests panel -->
+            <div class="system-panel p-6 flex-grow relative">
+                <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-system-cyan"></div>
+                <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-system-cyan"></div>
+
+                <h3 class="text-xl font-bold italic tracking-[0.2em] glow-cyan mb-4">ACTIVE QUESTS</h3>
+                <div id="quests-container" class="space-y-4 overflow-y-auto max-h-[250px] pr-2">
+                    <!-- Quests injected here via JS -->
+                </div>
+            </div>
+
+            <!-- Oracle panel -->
+            <div class="system-panel p-6 relative">
+                <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-system-cyan"></div>
+                <div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-system-cyan"></div>
+
+                <h3 class="text-xl font-bold tracking-[0.2em] text-purple-400 mb-2 glow-cyan">[ COMMUNICATE WITH ORACLE
+                    ]</h3>
+                <p class="text-xs text-gray-400 mb-4 tracking-widest">COSTS 5 MP PER QUERY. ANSWERS PULLED FROM THE
+                    LIBRARY OF ALEXANDRIA.</p>
+                <div class="flex gap-2">
+                    <input type="text" id="oracle-input" placeholder="Ask a programming question..."
+                        class="flex-grow bg-black border border-purple-500/50 text-white p-2 text-sm focus:outline-none focus:border-purple-400">
+                    <button onclick="askOracle()"
+                        class="bg-purple-900/50 text-purple-300 border border-purple-500 px-4 hover:bg-purple-800 transition-colors">ASK</button>
+                </div>
+                <div id="oracle-response"
+                    class="mt-4 text-sm text-cyan-300 min-h-[60px] max-h-[150px] overflow-y-auto p-2 bg-black/40 border-l-2 border-cyan-500 hidden whitespace-pre-line">
+                    <!-- Oracle string injected here -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Frontend Backend Logistics Logic -->
+    <script>
+        const API_URL = "http://127.0.0.1:8000/api/v1";
+        let currentPlayerId = null;
+
+        // UI Helpers
+        const showScreen = (id) => {
+            ['auth-screen', 'loading-screen', 'dashboard-screen'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        const showError = (msg) => {
+            const el = document.getElementById('auth-error');
+            el.innerText = `[ERROR: ${msg}]`;
+            el.classList.remove('hidden');
+        };
+
+        const mapStatsToUI = (data) => {
+            document.getElementById('player-name').innerText = document.getElementById('username').value || "PLAYER";
+            document.getElementById('player-level').innerText = data.level;
+            document.getElementById('player-rank').innerText = `RANK ${data.rank}`;
+            document.getElementById('player-job').innerText = data.job;
+            document.getElementById('player-title').innerText = data.title;
+            document.getElementById('player-fatigue').innerText = data.fatigue;
+
+            // HP/MP calculation
+            const hpCurrent = data.hp[0]; const hpMax = data.hp[1];
+            document.getElementById('player-hp-text').innerText = `HP: ${hpCurrent}/${hpMax}`;
+            document.getElementById('player-hp-bar').style.width = `${(hpCurrent / hpMax) * 100}%`;
+
+            const mpCurrent = data.mp[0]; const mpMax = data.mp[1];
+            document.getElementById('player-mp-text').innerText = `MP: ${mpCurrent}/${mpMax}`;
+            document.getElementById('player-mp-bar').style.width = `${(mpCurrent / mpMax) * 100}%`;
+
+            // Base Stats
+            document.getElementById('stat-str').innerText = data.stats.strength;
+            document.getElementById('stat-vit').innerText = data.stats.vitality;
+            document.getElementById('stat-agi').innerText = data.stats.agility;
+            document.getElementById('stat-int').innerText = data.stats.intelligence;
+            document.getElementById('stat-sen').innerText = data.stats.sense;
+
+            // Quests Loop
+            const questContainer = document.getElementById('quests-container');
+            questContainer.innerHTML = '';
+            data.active_quests.forEach(quest => {
+                const questDiv = document.createElement('div');
+                questDiv.className = "border border-system-cyan/30 p-3 bg-black/50 relative";
+                questDiv.innerHTML = `
+                    <div class="text-system-cyan text-[10px] font-bold absolute -top-2 left-2 bg-black px-1">${quest.type}</div>
+                    <div class="flex justify-between items-center mt-1">
+                        <h4 class="font-bold text-white tracking-widest">${quest.title}</h4>
+                        ${quest.percentage !== undefined ? `<span class="text-xs text-system-cyan">${quest.percentage}%</span>` : ''}
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2 tracking-wider">${quest.progress_text}</p>
+                `;
+                questContainer.appendChild(questDiv);
+            });
+        };
+
+        // Network Actions
+        const register = async () => {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            if (!u || !p) return showError("MISSING PARAMETERS");
+
+            document.getElementById('auth-error').classList.add('hidden');
+            showScreen('loading-screen'); // Awakening sequence
+
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await res.json();
+                if (res.ok && data.status) {
+                    // For now, assume player id is 1 or extract if backend returns it
+                    currentPlayerId = data.player_id || 1;
+                    mapStatsToUI(data.status);
+                    setTimeout(() => showScreen('dashboard-screen'), 1500); // Wait for aesthetics
+                } else {
+                    showError(data.detail || data.error || "AWAKENING FAIL");
+                    showScreen('auth-screen');
+                }
+            } catch (err) {
+                showError("SYSTEM UNREACHABLE");
+                showScreen('auth-screen');
+            }
+        };
+
+        const login = async () => {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            if (!u || !p) return showError("MISSING PARAMETERS");
+
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    currentPlayerId = data.player_id;
+                    // Usually we would fetch fresh status here via a /status endpoint
+                    // For now, since SQLite is local, if it is working we are good.
+                    // We will mock the state just to show UI if we didn't wake up
+                    alert("LoggedIn safely, but fetch fresh status logic isn't wired. Use AWAKEN for first boot.");
+                } else {
+                    showError(data.detail || "INVALID CREDENTIALS");
+                }
+            } catch (err) {
+                showError("SYSTEM UNREACHABLE");
+            }
+        };
+
+        const askOracle = async () => {
+            const q = document.getElementById('oracle-input').value;
+            if (!q) return;
+            const respBox = document.getElementById('oracle-response');
+            respBox.innerHTML = "[COMMUNICATING WITH THE LIBRARY...]";
+            respBox.classList.remove('hidden');
+
+            try {
+                const res = await fetch(`${API_URL}/oracle/ask`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ player_id: currentPlayerId || 1, query: q })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    respBox.innerText = data.response;
+
+                    // Sync stats dynamically
+                    if (data.mp_remaining !== undefined) {
+                        const mpMax = document.getElementById('player-mp-text').innerText.split('/')[1];
+                        document.getElementById('player-mp-text').innerText = `MP: ${data.mp_remaining}/${mpMax}`;
+                        document.getElementById('player-mp-bar').style.width = `${(data.mp_remaining / mpMax) * 100}%`;
+                    }
+                    if (data.hp_remaining !== undefined) {
+                        const hpMax = document.getElementById('player-hp-text').innerText.split('/')[1];
+                        document.getElementById('player-hp-text').innerText = `HP: ${data.hp_remaining}/${hpMax}`;
+                        document.getElementById('player-hp-bar').style.width = `${(data.hp_remaining / hpMax) * 100}%`;
+                    }
+                    if (data.fatigue !== undefined) {
+                        document.getElementById('player-fatigue').innerText = data.fatigue;
+                    }
+                    if (data.level !== undefined) {
+                        document.getElementById('player-level').innerText = data.level;
+                    }
+                } else {
+                    respBox.innerText = data.detail; // e.g. INSUFFICIENT MP
+                }
+            } catch (err) {
+                respBox.innerText = "[ALARM: CONNECTION TO LIBRARY SEVERED]";
+            }
+        };
+
+        const logout = () => {
+            currentPlayerId = null;
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showScreen('auth-screen');
+        };
+    </script>
+</body>
+
+</html>
